@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copd-ro"
+version = "1.0.0"
+description = "Literature-calibrated COPD cohort simulator and leakage-audited evaluation framework for passive wearable exacerbation prediction."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Ilhan Inal", email = "theilhaninal@gmail.com"}
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.4.0",
+    "xgboost>=2.0.0",
+    "lightgbm>=4.0.0",
+    "shap>=0.45.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+copd-ro = "copd_ro.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["copd_ro*"]
